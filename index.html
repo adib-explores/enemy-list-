@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Enemy List</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" xintegrity="sha512-z3gLpd7y9k6t466fT3y9DkG3kG8wM3BvC3a6r66P2sB8A1P6sC6n6E4K5qL6k5aT5S4t6gD2S5gH4vS5J6h4S2Q==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        :root {
+            --bg-color-light: #f5f5f5;
+            --text-color-light: #1f2937;
+            --card-bg-light: #ffffff;
+            --card-shadow-light: rgba(0, 0, 0, 0.1);
+            --header-bg-light: #ffffff;
+            --header-shadow-light: rgba(0, 0, 0, 0.1);
+        }
+
+        .dark-theme {
+            --bg-color-dark: #121212;
+            --text-color-dark: #e5e7eb;
+            --card-bg-dark: #1f2937;
+            --card-shadow-dark: rgba(255, 255, 255, 0.05);
+            --header-bg-dark: #1f2937;
+            --header-shadow-dark: rgba(255, 255, 255, 0.05);
+            --red-theme-color: #8B0000; /* Dark red for dark theme */
+        }
+        
+        .dark-theme body {
+            background-color: var(--bg-color-dark);
+            color: var(--text-color-dark);
+        }
+
+        .dark-theme .bg-white {
+            background-color: var(--header-bg-dark);
+        }
+        
+        .dark-theme .bg-red-500 {
+            background-color: var(--red-theme-color) !important;
+        }
+
+        .dark-theme .text-gray-900 {
+            color: var(--text-color-dark);
+        }
+
+        .dark-theme .shadow-lg {
+            box-shadow: var(--card-shadow-dark);
+        }
+
+        .dark-theme input {
+            background-color: #2d3748;
+            color: var(--text-color-dark);
+            border-color: #4a5568;
+        }
+
+        .enemy-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .enemy-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .dark-theme .enemy-card:hover {
+             box-shadow: 0 10px 20px var(--card-shadow-dark);
+        }
+
+        .pulse-text {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: .5;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 font-inter min-h-screen flex flex-col transition-colors duration-500">
+    <div id="loading-overlay" class="fixed inset-0 bg-gray-900 bg-opacity-75 z-50 flex items-center justify-center hidden">
+        <div class="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-red-500"></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="bg-white sticky top-0 z-40 shadow-lg py-4 px-6 sm:px-10 flex flex-col sm:flex-row items-center justify-between transition-colors duration-500 rounded-b-lg">
+        <h1 class="text-3xl font-bold text-red-500 mb-4 sm:mb-0"> Enemy List</h1>
+        <div class="flex items-center space-x-4 w-full sm:w-auto">
+            <input type="text" id="searchInput" placeholder="Search enemies..." class="w-full sm:w-64 px-4 py-2 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all duration-300">
+            <button id="themeToggle" class="w-10 h-10 flex items-center justify-center rounded-full bg-red-500 text-white shadow-md hover:bg-red-700 transition-colors duration-300">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Enemy List Section -->
+    <main class="container mx-auto px-4 sm:px-6 py-10 flex-grow">
+        <div id="enemyList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Enemy Card 1: Wil Wheaton -->
+            <div class="enemy-card bg-white rounded-xl shadow-lg p-6 flex flex-col items-center text-center transition-all duration-300">
+                <img src="https://placehold.co/100x100/3d3b3b/ffffff?text=W" alt="Wil Wheaton" class="rounded-full w-24 h-24 object-cover border-4 border-red-500 transition-transform duration-300 hover:scale-110">
+                <h2 class="text-2xl font-bold mt-4">Wil Wheaton</h2>
+                <p class="text-sm mt-2 text-gray-600 italic">"He is my archenemy."</p>
+                <div class="mt-4 w-full">
+                    <div class="text-lg font-semibold text-red-500">Threat Level: <span class="pulse-text">Omega</span></div>
+                    <div class="w-full bg-gray-200 rounded-full h-2.5 mt-2">
+                        <div class="bg-red-500 h-2.5 rounded-full" style="width: 95%"></div>
+                    </div>
+                </div>
+                <div class="mt-4 w-full text-left">
+                    <h3 class="font-bold text-gray-800 border-b pb-1 mb-2">Associated Items:</h3>
+                    <ul class="list-disc list-inside space-y-1 text-gray-700">
+                        <li>Deceitful `Star Trek` Action Figures</li>
+                        <li>A Copy of `I Will Always Love You`</li>
+                    </ul>
+                </div>
+                <div class="mt-4 flex justify-between w-full">
+                    <a href="https://drive.google.com/drive/folders/abcdefg" class="flex items-center text-red-500 hover:text-red-700 transition-colors">
+                        <i class="fas fa-folder mr-2"></i>
+                        <span>Evidence Folder</span>
+                    </a>
+                    <div class="flex space-x-3 text-red-500">
+                        <a href="#" class="hover:text-red-700 transition-colors"><i class="fab fa-twitter text-2xl"></i></a>
+                        <a href="#" class="hover:text-red-700 transition-colors"><i class="fab fa-instagram text-2xl"></i></a>
+                        <a href="#" class="hover:text-red-700 transition-colors"><i class="fab fa-linkedin text-2xl"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enemy Card 2: Leslie Winkle -->
+            <div class="enemy-card bg-white rounded-xl shadow-lg p-6 flex flex-col items-center text-center transition-all duration-300">
+                <img src="https://placehold.co/100x100/3d3b3b/ffffff?text=L" alt="Leslie Winkle" class="rounded-full w-24 h-24 object-cover border-4 border-red-500 transition-transform duration-300 hover:scale-110">
+                <h2 class="text-2xl font-bold mt-4">Leslie Winkle</h2>
+                <p class="text-sm mt-2 text-gray-600 italic">"A woman who insists string theory is wrong."</p>
+                <div class="mt-4 w-full">
+                    <div class="text-lg font-semibold text-red-500">Threat Level: Alpha</div>
+                    <div class="w-full bg-gray-200 rounded-full h-2.5 mt-2">
+                        <div class="bg-red-500 h-2.5 rounded-full" style="width: 80%"></div>
+                    </div>
+                </div>
+                <div class="mt-4 w-full text-left">
+                    <h3 class="font-bold text-gray-800 border-b pb-1 mb-2">Associated Items:</h3>
+                    <ul class="list-disc list-inside space-y-1 text-gray-700">
+                        <li>Fermion-Boson Field Equations</li>
+                        <li>Socks with sandals</li>
+                    </ul>
+                </div>
+                <div class="mt-4 flex justify-between w-full">
+                    <a href="https://drive.google.com/drive/folders/abcdefg" class="flex items-center text-red-500 hover:text-red-700 transition-colors">
+                        <i class="fas fa-folder mr-2"></i>
+                        <span>Evidence Folder</span>
+                    </a>
+                    <div class="flex space-x-3 text-red-500">
+                        <a href="#" class="hover:text-red-700 transition-colors"><i class="fab fa-twitter text-2xl"></i></a>
+                        <a href="#" class="hover:text-red-700 transition-colors"><i class="fab fa-instagram text-2xl"></i></a>
+                        <a href="#" class="hover:text-red-700 transition-colors"><i class="fab fa-linkedin text-2xl"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enemy Card 3: Barry Kripke -->
+            <div class="enemy-card bg-white rounded-xl shadow-lg p-6 flex flex-col items-center text-center transition-all duration-300">
+                <img src="https://placehold.co/100x100/3d3b3b/ffffff?text=B" alt="Barry Kripke" class="rounded-full w-24 h-24 object-cover border-4 border-red-500 transition-transform duration-300 hover:scale-110">
+                <h2 class="text-2xl font-bold mt-4">Barry Kripke</h2>
+                <p class="text-sm mt-2 text-gray-600 italic">"His name contains a silent 'K', yet he is perpetually loud."</p>
+                <div class="mt-4 w-full">
+                    <div class="text-lg font-semibold text-red-500">Threat Level: Beta</div>
+                    <div class="w-full bg-gray-200 rounded-full h-2.5 mt-2">
+                        <div class="bg-red-500 h-2.5 rounded-full" style="width: 70%"></div>
+                    </div>
+                </div>
+                <div class="mt-4 w-full text-left">
+                    <h3 class="font-bold text-gray-800 border-b pb-1 mb-2">Associated Items:</h3>
+                    <ul class="list-disc list-inside space-y-1 text-gray-700">
+                        <li>A modified t-shirt cannon</li>
+                        <li>The phrase "Why, hello there"</li>
+                    </ul>
+                </div>
+                <div class="mt-4 flex justify-between w-full">
+                    <a href="https://drive.google.com/drive/folders/abcdefg" class="flex items-center text-red-500 hover:text-red-700 transition-colors">
+                        <i class="fas fa-folder mr-2"></i>
+                        <span>Evidence Folder</span>
+                    </a>
+                    <div class="flex space-x-3 text-red-500">
+                        <a href="#" class="hover:text-red-700 transition-colors"><i class="fab fa-twitter text-2xl"></i></a>
+                        <a href="#" class="hover:text-red-700 transition-colors"><i class="fab fa-instagram text-2xl"></i></a>
+                        <a href="#" class="hover:text-red-700 transition-colors"><i class="fab fa-linkedin text-2xl"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Enemy Card 4: Amy Farrah Fowler -->
+            <div class="enemy-card bg-white rounded-xl shadow-lg p-6 flex flex-col items-center text-center transition-all duration-300">
+                <img src="https://placehold.co/100x100/3d3b3b/ffffff?text=A" alt="Amy Farrah Fowler" class="rounded-full w-24 h-24 object-cover border-4 border-red-500 transition-transform duration-300 hover:scale-110">
+                <h2 class="text-2xl font-bold mt-4">Amy Farrah Fowler</h2>
+                <p class="text-sm mt-2 text-gray-600 italic">"Engages in the nefarious act of 'socializing'."</p>
+                <div class="mt-4 w-full">
+                    <div class="text-lg font-semibold text-red-500">Threat Level: Delta</div>
+                    <div class="w-full bg-gray-200 rounded-full h-2.5 mt-2">
+                        <div class="bg-red-500 h-2.5 rounded-full" style="width: 50%"></div>
+                    </div>
+                </div>
+                <div class="mt-4 w-full text-left">
+                    <h3 class="font-bold text-gray-800 border-b pb-1 mb-2">Associated Items:</h3>
+                    <ul class="list-disc list-inside space-y-1 text-gray-700">
+                        <li>A tiara</li>
+                        <li>The 'fun' episode of `Dr. Who`</li>
+                    </ul>
+                </div>
+                <div class="mt-4 flex justify-between w-full">
+                    <a href="https://drive.google.com/drive/folders/abcdefg" class="flex items-center text-red-500 hover:text-red-700 transition-colors">
+                        <i class="fas fa-folder mr-2"></i>
+                        <span>Evidence Folder</span>
+                    </a>
+                    <div class="flex space-x-3 text-red-500">
+                        <a href="#" class="hover:text-red-700 transition-colors"><i class="fab fa-twitter text-2xl"></i></a>
+                        <a href="#" class="hover:text-red-700 transition-colors"><i class="fab fa-instagram text-2xl"></i></a>
+                        <a href="#" class="hover:text-red-700 transition-colors"><i class="fab fa-linkedin text-2xl"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enemy Card 5: Mrs. Davis -->
+            <div class="enemy-card bg-white rounded-xl shadow-lg p-6 flex flex-col items-center text-center transition-all duration-300">
+                <img src="https://placehold.co/100x100/3d3b3b/ffffff?text=D" alt="Mrs. Davis" class="rounded-full w-24 h-24 object-cover border-4 border-red-500 transition-transform duration-300 hover:scale-110">
+                <h2 class="text-2xl font-bold mt-4">Mrs. Davis</h2>
+                <p class="text-sm mt-2 text-gray-600 italic">"The Human Resources 'enforcer'."</p>
+                <div class="mt-4 w-full">
+                    <div class="text-lg font-semibold text-red-500">Threat Level: Gamma</div>
+                    <div class="w-full bg-gray-200 rounded-full h-2.5 mt-2">
+                        <div class="bg-red-500 h-2.5 rounded-full" style="width: 60%"></div>
+                    </div>
+                </div>
+                <div class="mt-4 w-full text-left">
+                    <h3 class="font-bold text-gray-800 border-b pb-1 mb-2">Associated Items:</h3>
+                    <ul class="list-disc list-inside space-y-1 text-gray-700">
+                        <li>An HR policy manual</li>
+                        <li>A stern look</li>
+                    </ul>
+                </div>
+                <div class="mt-4 flex justify-between w-full">
+                    <a href="https://drive.google.com/drive/folders/abcdefg" class="flex items-center text-red-500 hover:text-red-700 transition-colors">
+                        <i class="fas fa-folder mr-2"></i>
+                        <span>Evidence Folder</span>
+                    </a>
+                    <div class="flex space-x-3 text-red-500">
+                        <a href="#" class="hover:text-red-700 transition-colors"><i class="fab fa-twitter text-2xl"></i></a>
+                        <a href="#" class="hover:text-red-700 transition-colors"><i class="fab fa-instagram text-2xl"></i></a>
+                        <a href="#" class="hover:text-red-700 transition-colors"><i class="fab fa-linkedin text-2xl"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white text-gray-600 py-6 text-center transition-colors duration-500 rounded-t-lg shadow-inner mt-10">
+        <p>&copy; 2025. All rights reserved.</p>
+        <div class="mt-4 flex justify-center space-x-4 text-red-500">
+            <a href="#" class="hover:text-red-700 transition-colors"><i class="fab fa-facebook-f text-2xl"></i></a>
+            <a href="#" class="hover:text-red-700 transition-colors"><i class="fab fa-twitter text-2xl"></i></a>
+            <a href="#" class="hover:text-red-700 transition-colors"><i class="fab fa-github text-2xl"></i></a>
+            <a href="#" class="hover:text-red-700 transition-colors"><i class="fab fa-instagram text-2xl"></i></a>
+        </div>
+    </footer>
+
+    <script>
+        // IIFE for encapsulation
+        (function() {
+            // Theme toggling
+            const themeToggle = document.getElementById('themeToggle');
+            const html = document.documentElement;
+            let isDark = false;
+
+            // Check for system preference or local storage
+            if (localStorage.getItem('theme') === 'dark-theme' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                html.classList.add('dark-theme');
+                isDark = true;
+            }
+
+            themeToggle.addEventListener('click', () => {
+                isDark = !isDark;
+                if (isDark) {
+                    html.classList.add('dark-theme');
+                    localStorage.setItem('theme', 'dark-theme');
+                } else {
+                    html.classList.remove('dark-theme');
+                    localStorage.setItem('theme', 'light-theme');
+                }
+            });
+
+            // Search functionality
+            const searchInput = document.getElementById('searchInput');
+            const enemyList = document.getElementById('enemyList');
+            const enemyCards = enemyList.getElementsByClassName('enemy-card');
+
+            searchInput.addEventListener('input', (e) => {
+                const query = e.target.value.toLowerCase();
+                for (const card of enemyCards) {
+                    const name = card.querySelector('h2').textContent.toLowerCase();
+                    const description = card.querySelector('p').textContent.toLowerCase();
+                    if (name.includes(query) || description.includes(query)) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                }
+            });
+
+            // Add smooth scrolling for anchor links (if any were added)
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
